@@ -25,7 +25,10 @@ func fetchAllNlcsForStation(station string) []string {
 
 	myStationIds := slices.Clone(stations)
 	for _, s := range stations {
-		myStationIds = append(myStationIds, locations[s].FareGroup)
+		loc := locations[s]
+		if loc.FareGroup != s {
+			myStationIds = append(myStationIds, loc.FareGroup)
+		}
 	}
 
 	var myClusterIds []string

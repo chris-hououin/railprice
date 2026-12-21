@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"railprice/client"
-	"slices"
 	"sort"
 )
 
@@ -96,11 +95,8 @@ func fetchFlowIdsForOrigins(myClusterIds []string) map[string]ReversibleFlow {
 func fetchNonDerivableFaresForOrigins(myClusterIds []string) []client.NonDerivableFare {
 	var myFares []client.NonDerivableFare
 
-	for _, fare := range nonDerivableFares {
-		originCode := fare.OriginCode
-		if slices.Contains(myClusterIds, originCode) {
-			myFares = append(myFares, fare)
-		}
+	for _, originCode := range myClusterIds {
+		myFares = append(myFares, origNonDerivableFares[originCode]...)
 	}
 
 	return myFares
