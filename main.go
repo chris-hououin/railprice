@@ -23,6 +23,7 @@ var extraStations map[string]client.ExtraStation
 var ticketTypes map[string]client.TicketType
 var ticketAdvances []client.TicketAdvance
 var ticketValidityRecords map[string]client.TicketValidity
+var nonDerivableFares []client.NonDerivableFare
 
 func readFiles(filename string) {
 	stations = client.ReadStations()
@@ -38,6 +39,7 @@ func readFiles(filename string) {
 	ticketAdvances = client.ReadTicketAdvance(filename)
 	ticketValidityRecords = client.ReadTicketValidity(filename)
 	ticketTypes = client.ReadTicketType(filename, ticketAdvances, ticketValidityRecords)
+	nonDerivableFares = client.ReadNonDerivableFares(filename)
 }
 
 func main() {

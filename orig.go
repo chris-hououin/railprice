@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"railprice/client"
+	"slices"
 	"sort"
 )
 
@@ -15,13 +17,33 @@ type Destinations struct {
 	Dests map[string]*DestinationPrices
 }
 
+func (destinations *Destinations) AddDestinationPrices(nlc string, item FarePrice) {
+	if prices, exists := destinations.Dests[nlc]; exists {
+		prices.AddItem(item)
+		return
+	}
+
+	destinations.Dests[nlc] = &DestinationPrices{
+		Dest:   newSta(nlc),
+		Prices: []FarePrice{item},
+	}
+}
+
 func (destinationPrices *DestinationPrices) AddItem(item FarePrice) []FarePrice {
 	destinationPrices.Prices = append(destinationPrices.Prices, item)
 	return destinationPrices.Prices
 }
 
-func mapDestinationPrices(myFares []ReversibleFare) map[string]*DestinationPrices {
-	var myPrices = make(map[string]*DestinationPrices)
+func (destinations *Destinations) SortDestinationPrices() {
+	for _, destination := range destinations.Dests {
+		sort.Slice(destination.Prices, func(i, j int) bool {
+			return destination.Prices[i].Price < destination.Prices[j].Price
+		})
+	}
+}
+
+func mapDestinationPrices(orig sta, myFares []ReversibleFare, myNonDerivableFares []client.NonDerivableFare) Destinations {
+	destinations := Destinations{Orig: orig, Dests: make(map[string]*DestinationPrices)}
 	for _, f := range myFares {
 		//fmt.Println(flows[f.fare.Flowid], f)
 		var dests []string
@@ -32,19 +54,20 @@ func mapDestinationPrices(myFares []ReversibleFare) map[string]*DestinationPrice
 		}
 
 		for _, d := range dests {
-			_, exists := myPrices[d]
-			if exists {
-				myPrices[d].AddItem(newFarePrice(f.fare))
-			} else {
-				newDestinationPrices := DestinationPrices{
-					Dest:   newSta(d),
-					Prices: []FarePrice{newFarePrice(f.fare)},
-				}
-				myPrices[d] = &newDestinationPrices
-			}
+			destinations.AddDestinationPrices(d, newFarePrice(f.fare))
 		}
 	}
-	return myPrices
+
+	for _, f := range myNonDerivableFares {
+		dests := fetchNlcs(f.DestinationCode)
+
+		for _, d := range dests {
+			destinations.AddDestinationPrices(d, newNonDerivableFarePrice(f))
+		}
+	}
+
+	destinations.SortDestinationPrices()
+	return destinations
 }
 
 func fetchFlowIdsForOrigins(myClusterIds []string) map[string]ReversibleFlow {
@@ -70,6 +93,19 @@ func fetchFlowIdsForOrigins(myClusterIds []string) map[string]ReversibleFlow {
 	return myFlowIds
 }
 
+func fetchNonDerivableFaresForOrigins(myClusterIds []string) []client.NonDerivableFare {
+	var myFares []client.NonDerivableFare
+
+	for _, fare := range nonDerivableFares {
+		originCode := fare.OriginCode
+		if slices.Contains(myClusterIds, originCode) {
+			myFares = append(myFares, fare)
+		}
+	}
+
+	return myFares
+}
+
 func processOriginToFile(station string) {
 
 	myClusterIds := fetchAllNlcsForStation(station)
@@ -81,17 +117,10 @@ func processOriginToFile(station string) {
 	myFares := fetchFares(myFlowIds)
 	//fmt.Println("My fares", time.Since(start), len(myFares))
 
-	sort.Slice(myFares, func(i, j int) bool {
-		ii := myFares[i].fare.Price
-		jj := myFares[j].fare.Price
-		return ii < jj
-	})
-	//fmt.Println("Sorted fares", time.Since(start), len(myFares))
+	myNonDerivableFares := fetchNonDerivableFaresForOrigins(myClusterIds)
+	//fmt.Println("My non-derivable fares", time.Since(start), len(myNonDerivableFares))
 
-	destinations := Destinations{
-		Orig:  newSta(station),
-		Dests: mapDestinationPrices(myFares),
-	}
+	destinations := mapDestinationPrices(newSta(station), myFares, myNonDerivableFares)
 	//fmt.Println("mapped fares", time.Since(start), len(myFares))
 
 	j, _ := json.Marshal(destinations)

@@ -18,6 +18,7 @@ const (
 	TicketTypeRecord
 	TicketAdvanceRecord
 	TicketValidityRecord
+	NonDerivableFareRecord
 )
 
 func readFileLines(path string) ([]string, error) {

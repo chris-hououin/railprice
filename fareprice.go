@@ -42,3 +42,25 @@ func newFarePrice(f client.Fare) FarePrice {
 		Restriction:       f.Restriction,
 	}
 }
+
+func newNonDerivableFarePrice(f client.NonDerivableFare) FarePrice {
+	priceMinorUnit, err := strconv.Atoi(f.AdultFare)
+	if err != nil {
+		panic(err)
+	}
+
+	return FarePrice{
+		Price:             priceMinorUnit,
+		CrossLondon:       f.CrossLondonIndicator == "Y",
+		RouteCode:         f.RouteCode,
+		Route:             strings.TrimSpace(routes[f.RouteCode].AtbDesc),
+		TicketCode:        f.TicketCode,
+		TicketDesc:        ticketTypes[f.TicketCode].AtbDesc,
+		Advance:           ticketTypes[f.TicketCode].IsAdvance,
+		IsDay:             ticketTypes[f.TicketCode].IsDay,
+		SpecialTicketType: ticketTypes[f.TicketCode].SpecialTicketType,
+		TicketClass:       ticketTypes[f.TicketCode].TicketClass,
+		TicketType:        ticketTypes[f.TicketCode].TicketType,
+		Restriction:       f.RestrictionCode,
+	}
+}
