@@ -26,6 +26,8 @@
 
   {"stationName":"ZONE U6*   LONDN","lat":51.430,"long":-0.265,"nlc":"0070","constituentCountry":"england"},
 
+  {"stationName":"LONDON ZONES 1-6","lat":51.506202,"long":-0.172622,"nlc":"0035","constituentCountry":"england"},
+
   {"stationName":"LONDON TERMINALS","lat":51.507756,"long":-0.127931,"nlc":"1072","constituentCountry":"england"},
   {"stationName":"LONDON THAMESLNK","lat":51.515200,"long":-0.103273,"nlc":"4452","constituentCountry":"england"},
   {"stationName":"LONDON INTL","lat":51.5308708,"long":-0.1258852,"nlc":"5470","constituentCountry":"england"},
