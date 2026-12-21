@@ -123,6 +123,15 @@ func determineSpecialTicketType(atbDesc string, maxAdults int) string {
 	if strings.Contains(strings.ToUpper(atbDesc), "KEND") {
 		return "WEEKEND"
 	}
+	if strings.Contains(strings.ToUpper(atbDesc), "F&F") {
+		return "FRIENDS"
+	}
+	if strings.Contains(strings.ToUpper(atbDesc), "F & F") {
+		return "FRIENDS"
+	}
+	if strings.Contains(strings.ToUpper(atbDesc), "FRIENDS") {
+		return "FRIENDS"
+	}
 	if maxAdults < 1 {
 		return "CHILD"
 	}

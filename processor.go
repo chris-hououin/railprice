@@ -66,9 +66,4 @@ func saveCompressed(j []byte, filename string) {
 	if err != nil {
 		panic(err)
 	}
-
-	err = w.Flush()
-	if err != nil {
-		panic(err)
-	}
 }
