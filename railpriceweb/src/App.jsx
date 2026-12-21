@@ -42,6 +42,8 @@ const createSelectedStationMarker = () => {
   })
 }
 
+const GREAT_BRITAIN_BOUNDS = [[49.8, -7.7], [58.7, 1.8]]
+
 // Custom component to capture map instance
 /* eslint-disable react/prop-types */
 function MapController({ mapRef }) {
@@ -178,6 +180,7 @@ function App({ direction }) {
           attribution='&copy; <a href="https://www.openrailwaymap.org/" target="_blank">OpenRailwayMap</a>'
           url="https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png"
           opacity={0.6}
+          bounds={GREAT_BRITAIN_BOUNDS}
         />
         {selectedStation && stations.filter(s => s.Nlc === selectedStation).map(s => {
           if (s.Lat === 0 && s.Long === 0) return null

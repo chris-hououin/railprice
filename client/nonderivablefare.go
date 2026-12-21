@@ -54,7 +54,7 @@ func parseNonDerivableFareLines(lines []string) []NonDerivableFare {
 	for _, line := range lines {
 		if determineNonDerivableFareRecordType(line) == NonDerivableFareRecord {
 			fare := newNonDerivableFare(line)
-			if fare.CompositeIndicator == "Y" && fare.RailcardCode == "   " {
+			if fare.CompositeIndicator == "Y" && fare.AdultFare != "99999999" && fare.RailcardCode == "   " {
 				fares = append(fares, fare)
 			}
 		}

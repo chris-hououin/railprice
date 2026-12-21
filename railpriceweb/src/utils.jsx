@@ -26,11 +26,15 @@ export const formatPriceLine = (station, i, point, price, direction) =>
       {formatTicketType(price.TicketType)}
       {price.Advance && advanceIcon}
       &nbsp;
-      {price.TicketCode}
-      {price.Restriction.trim() && `(${price.Restriction.trim()})`}
+      <span title={price.TicketDesc}>{price.TicketCode}</span>
+      {price.Restriction.trim() &&
+        <span>
+          (<a href={`https://nre.co.uk/${price.Restriction.trim()}`} target={`_blank`}>{price.Restriction.trim()}</a>)
+        </span>
+      }
       &nbsp;
       {price.CrossLondon && '✠'}
-      {price.Route}
+      <span title={price.RouteCode}>{price.Route}</span>
     </div>
     <div style={{ display: 'inline-flex', alignItems: 'center', textAlign: 'right'}}>
       &nbsp;
