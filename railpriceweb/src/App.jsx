@@ -203,7 +203,7 @@ function App({ direction }) {
                 ref={m => { markerRefs.current[point.point.Nlc] = m}}
               >
                 <Popup>
-                  <div><a style={{ cursor: "pointer", whiteSpace: 'nowrap' }} onClick={() => navigateToStation(point.point.Nlc)}><strong>{point.point.Name}</strong></a></div>
+                  <div><a style={{ cursor: "pointer", whiteSpace: 'nowrap' }} onClick={() => navigateToStation(point.point.Nlc)}><strong>{point.point.Name} ({point.point.Nlc})</strong></a></div>
                   <div style={{ whiteSpace: 'nowrap' }}>
                     {point.prices.map((price, i) => formatPriceLine(selectedStation, i, point, price, direction))}
                   </div>

@@ -7,7 +7,7 @@ import (
 	"railprice/client"
 	"slices"
 
-	"github.com/andybalholm/brotli"
+	"github.com/molecule-man/go-brrr"
 )
 
 type ReversibleFlow struct {
@@ -59,7 +59,7 @@ func saveCompressed(j []byte, filename string) {
 	}
 	defer f.Close()
 
-	w := brotli.NewWriterOptions(f, brotli.WriterOptions{Quality: brotli.DefaultCompression})
+	w, err := brrr.NewWriter(f, 6)
 	defer w.Close()
 
 	_, err = io.Copy(w, bytes.NewBuffer(j))
